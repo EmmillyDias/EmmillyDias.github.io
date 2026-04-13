@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emmilly Silva · Analista de Dados</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f9f8f6;
+      --surface: #ffffff;
+      --border: #ebebeb;
+      --border-soft: #f2f2f0;
+      --text-primary: #000000;
+      --text-muted: #555550;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --green-border: #dcfce7;
+      --sans: 'DM Sans', sans-serif;
+      --serif: 'DM Serif Display', serif;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--bg); color: #000; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(249,248,246,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 54px; display: flex; align-items: center; justify-content: space-between; }
+    .nav-name { font-size: 14px; font-weight: 500; color: #000; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 1.8rem; }
+    .nav-links a { font-size: 13px; color: #000; text-decoration: none; transition: opacity 0.2s; }
+    .nav-links a:hover { opacity: 0.5; }
+
+    .container { max-width: 700px; margin: 0 auto; padding: 0 2rem; }
+
+    .hero { padding: 5.5rem 2rem 4.5rem; max-width: 700px; margin: 0 auto; }
+    .hero-eyebrow { font-size: 11px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    .hero-eyebrow::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--text-muted); }
+    .hero h1 { font-family: var(--serif); font-size: 3rem; font-weight: 400; line-height: 1.15; color: #000; margin-bottom: 1.2rem; letter-spacing: -0.02em; }
+    .hero h1 em { font-style: italic; color: #555; }
+    .hero-desc { font-size: 15px; color: #000; line-height: 1.85; max-width: 500px; margin-bottom: 2rem; font-weight: 300; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 2.2rem; }
+    .pill { font-size: 12px; color: #000; background: var(--surface); border: 1px solid var(--border); border-radius: 99px; padding: 4px 13px; }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary { background: #000; color: #fff; border: 1px solid #000; border-radius: 8px; padding: 10px 24px; font-size: 13px; font-weight: 500; font-family: var(--sans); cursor: pointer; text-decoration: none; display: inline-block; transition: opacity 0.2s; }
+    .btn-primary:hover { opacity: 0.75; }
+    .btn-ghost { background: transparent; color: #000; border: 1px solid var(--border); border-radius: 8px; padding: 10px 24px; font-size: 13px; font-family: var(--sans); cursor: pointer; text-decoration: none; display: inline-block; transition: border-color 0.2s; }
+    .btn-ghost:hover { border-color: #999; }
+
+    hr { border: none; border-top: 1px solid var(--border-soft); }
+
+    section { padding: 3.5rem 0; }
+    .sec-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 1.8rem; display: flex; align-items: center; gap: 8px; }
+    .sec-label::before { content: ''; display: inline-block; width: 16px; height: 1px; background: var(--text-muted); }
+
+    .about-text { font-size: 15px; color: #000; line-height: 1.9; font-weight: 300; }
+    .about-text strong { color: #000; font-weight: 500; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 2.5rem; }
+    .stat-item { background: var(--bg); padding: 1.4rem 1rem; text-align: center; }
+    .stat-n { font-family: var(--serif); font-size: 1.8rem; font-weight: 400; color: #000; }
+    .stat-t { font-size: 11px; color: var(--text-muted); margin-top: 3px; }
+
+    .skills-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag { font-size: 13px; color: #000; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 7px 15px; }
+
+    .proj-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.6rem; margin-bottom: 12px; transition: border-color 0.2s; }
+    .proj-card:hover { border-color: #bbb; }
+    .proj-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 1rem; }
+    .proj-co { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+    .proj-title { font-size: 1rem; font-weight: 500; color: #000; letter-spacing: -0.01em; }
+    .badge-done { font-size: 11px; background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); border-radius: 99px; padding: 3px 11px; white-space: nowrap; flex-shrink: 0; }
+    .proj-desc { font-size: 13px; color: #000; line-height: 1.75; margin: 10px 0 14px; font-weight: 300; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .proj-tag { font-size: 11px; color: #000; background: var(--bg); border-radius: 99px; padding: 3px 10px; border: 1px solid var(--border-soft); }
+    .metrics-strip { display: flex; gap: 2rem; padding-top: 14px; border-top: 1px solid var(--border-soft); flex-wrap: wrap; }
+    .m-val { font-family: var(--serif); font-size: 1.2rem; color: #000; }
+    .m-lbl { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+    .insight-box { background: var(--bg); border: 1px solid var(--border-soft); border-radius: 10px; padding: 1rem 1.1rem; margin-top: 14px; font-size: 13px; color: #000; line-height: 1.7; font-weight: 300; }
+    .insight-box strong { color: #000; font-weight: 500; }
+
+    .course-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .course-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 1.1rem 1.2rem; }
+    .course-title { font-size: 13px; font-weight: 500; color: #000; margin-bottom: 6px; }
+    .course-desc { font-size: 12px; color: #000; line-height: 1.65; font-weight: 300; }
+
+    .contact-intro { font-size: 15px; color: #000; line-height: 1.8; font-weight: 300; margin-bottom: 1.8rem; }
+    .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .contact-item { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 10px 17px; font-size: 13px; color: #000; text-decoration: none; transition: border-color 0.2s; }
+    .contact-item:hover { border-color: #999; }
+
+    footer { border-top: 1px solid var(--border-soft); padding: 2rem; text-align: center; font-size: 12px; color: var(--text-muted); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow { animation: fadeUp 0.5s ease both; }
+    .hero h1      { animation: fadeUp 0.5s 0.08s ease both; }
+    .hero-desc    { animation: fadeUp 0.5s 0.16s ease both; }
+    .pill-row     { animation: fadeUp 0.5s 0.22s ease both; }
+    .cta-row      { animation: fadeUp 0.5s 0.28s ease both; }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.1rem; }
+      .course-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr 1fr; }
+      nav { padding: 0 1.2rem; }
+      .hero, .container { padding-left: 1.2rem; padding-right: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-name">Emmilly Silva</span>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Portfólio · Análise de Dados</div>
+    <h1>Transformando dados<br>em <em>decisões.</em></h1>
+    <p class="hero-desc">Analista de dados com foco em análise exploratória, construção de dashboards e geração de insights que apoiam decisões estratégicas de negócio.</p>
+    <div class="pill-row">
+      <span class="pill">SQL</span>
+      <span class="pill">BigQuery</span>
+      <span class="pill">Looker Studio</span>
+      <span class="pill">Power BI</span>
+      <span class="pill">Análise exploratória</span>
+    </div>
+    <div class="cta-row">
+      <a href="#projetos" class="btn-primary">Ver projetos</a>
+      <a href="#contato" class="btn-ghost">Entrar em contato</a>
+    </div>
+  </div>
+
+  <hr />
+
+  <div class="container">
+    <section id="sobre">
+      <div class="sec-label">Sobre mim</div>
+      <p class="about-text">
+        Em transição de carreira para análise de dados, com foco em transformar dados brutos em <strong>insights que geram valor real para o negócio.</strong><br><br>
+        Desenvolvo projetos práticos com <strong>SQL</strong>, <strong>BigQuery</strong> e <strong>Looker Studio</strong>, aplicando análise exploratória e dashboards para apoiar decisões estratégicas. Meu diferencial é olhar para os dados com visão de negócio — não apenas técnica.
+      </p>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-n">4+</div><div class="stat-t">Ferramentas</div></div>
+        <div class="stat-item"><div class="stat-n">2</div><div class="stat-t">Cursos concluídos</div></div>
+        <div class="stat-item"><div class="stat-n">100%</div><div class="stat-t">Foco em resultado</div></div>
+      </div>
+    </section>
+  </div>
+
+  <hr />
+
+  <div class="container">
+    <section>
+      <div class="sec-label">Habilidades</div>
+      <div class="skills-wrap">
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">BigQuery</span>
+        <span class="skill-tag">Looker Studio</span>
+        <span class="skill-tag">Power BI</span>
+        <span class="skill-tag">Análise exploratória</span>
+        <span class="skill-tag">Dashboards</span>
+        <span class="skill-tag">Pensamento analítico</span>
+        <span class="skill-tag">Interpretação de dados</span>
+        <span class="skill-tag">Storytelling com dados</span>
+      </div>
+    </section>
+  </div>
+
+  <hr />
+
+  <div class="container">
+    <section id="projetos">
+      <div class="sec-label">Projetos</div>
+
+      <!-- Projeto 1: iFood -->
+      <div class="proj-card">
+        <div class="proj-top">
+          <div>
+            <div class="proj-co">iFood · Case de negócio</div>
+            <div class="proj-title">Análise de dados para otimização de receita</div>
+          </div>
+          <span class="badge-done">Concluído</span>
+        </div>
+        <p class="proj-desc">Análise do perfil e comportamento dos clientes para identificar oportunidades de aumento de faturamento e otimização de estratégias de negócio. Segmentação por faixa de renda, estrutura familiar, estado civil e nível educacional.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">SQL</span>
+          <span class="proj-tag">Análise exploratória</span>
+          <span class="proj-tag">Segmentação de clientes</span>
+          <span class="proj-tag">Dashboard</span>
+          <span class="proj-tag">Looker Studio</span>
+        </div>
+        <div class="metrics-strip">
+          <div><div class="m-val">R$ 1,3M</div><div class="m-lbl">Receita analisada</div></div>
+          <div><div class="m-val">2.205</div><div class="m-lbl">Clientes</div></div>
+          <div><div class="m-val">R$ 607</div><div class="m-lbl">Ticket médio</div></div>
+        </div>
+        <div class="insight-box">
+          <strong>Principais insights —</strong> Clientes de alta renda são responsáveis pelo maior volume de receita · Famílias com filhos apresentam consumo médio menor · Maior concentração de clientes na faixa de renda média
+        </div>
+      </div>
+
+      <!-- Projeto 2: WorkScore -->
+      <div class="proj-card">
+        <div class="proj-top">
+          <div>
+            <div class="proj-co">WorkScore · Validação de mercado</div>
+            <div class="proj-title">Pesquisa com voluntários para validar produto digital</div>
+          </div>
+          <span class="badge-done" style="background:#eff6ff;color:#1d4ed8;border-color:#dbeafe;">Em andamento</span>
+        </div>
+        <p class="proj-desc">
+          Análise completa de 30 respostas coletadas em 3 idiomas e 14 países para validar a hipótese de mercado do WorkScore — plataforma de avaliações verificadas para voluntários. O estudo orientou decisões estratégicas de produto, comunicação e monetização com base em dados reais.
+        </p>
+        <div class="proj-tags">
+          <span class="proj-tag">Pesquisa quantitativa</span>
+          <span class="proj-tag">Análise qualitativa</span>
+          <span class="proj-tag">Validação de mercado</span>
+          <span class="proj-tag">Análise SWOT</span>
+          <span class="proj-tag">Storytelling com dados</span>
+          <span class="proj-tag">Dashboard</span>
+        </div>
+        <div class="metrics-strip">
+          <div><div class="m-val">30</div><div class="m-lbl">Respostas · 14 países</div></div>
+          <div><div class="m-val">90%</div><div class="m-lbl">Intenção de uso</div></div>
+          <div><div class="m-val">24</div><div class="m-lbl">Early users capturados</div></div>
+          <div><div class="m-val">8,3</div><div class="m-lbl">Nota média de experiência</div></div>
+        </div>
+        <div class="insight-box">
+          <strong>Principais insights —</strong> 53% dos voluntários já encontraram avaliações falsas nas plataformas · 50% não confia apenas no anonimato — levando à recomendação de posicionar o produto como "verificado e anônimo" · Segurança e assédio emergiu como dimensão crítica ausente no produto original · Veredicto final: GO — validado para avançar ao MVP
+        </div>
+      </div>
+
+    </section>
+  </div>
+
+  <hr />
+
+  <div class="container">
+    <section>
+      <div class="sec-label">Formação</div>
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="course-title">EBA — Análise de Dados</div>
+          <div class="course-desc">Formação completa em análise de dados · SQL · Power BI · Fundamentos estatísticos · Projetos práticos de negócio</div>
+        </div>
+        <div class="course-card">
+          <div class="course-title">Formação em Ciência de Dados</div>
+          <div class="course-desc">Interpretação de dados · Pensamento analítico · Resolução de problemas reais de negócio</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <hr />
+
+  <div class="container">
+    <section id="contato">
+      <div class="sec-label">Contato</div>
+      <p class="contact-intro">Aberta a oportunidades em análise de dados.<br>Vamos conversar?</p>
+      <div class="contact-links">
+        <a href="mailto:emmillydias9@gmail.com" class="contact-item">
+          <span>✉</span> emmillydias9@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/emmilly-dias-silva/" target="_blank" class="contact-item">
+          <span>💼</span> LinkedIn
+        </a>
+        <a href="https://github.com/EmmillyDias" target="_blank" class="contact-item">
+          <span>⌥</span> GitHub
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer>© 2025 Emmilly Silva · Analista de Dados</footer>
+
+</body>
+</html>
